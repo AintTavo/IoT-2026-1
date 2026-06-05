@@ -1,0 +1,844 @@
+[
+    {
+        "id": "5902fa58e9ddd27d",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "e50f35396b0f8a33",
+        "type": "serial-port",
+        "name": "Serial ESP 32",
+        "serialport": "COM3",
+        "serialbaud": "115200",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "0x03",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "0xFC",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "07caa5cd2d6924ce",
+        "type": "ui_tab",
+        "name": "Main Tab",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "6ab8a36f4d7f13e5",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "6f8521a804395a73",
+        "type": "ui_group",
+        "name": "Serial Transfer (Tx)",
+        "tab": "07caa5cd2d6924ce",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "95f9a8717492050b",
+        "type": "serial-port",
+        "name": "Serial",
+        "serialport": "COM3",
+        "serialbaud": "57600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "034df374659c288c",
+        "type": "ui_group",
+        "name": "Serial Recieve (Rx)",
+        "tab": "07caa5cd2d6924ce",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7e72428c3bb37fc9",
+        "type": "inject",
+        "z": "5902fa58e9ddd27d",
+        "name": "m Inject",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "mValue",
+        "payload": "1",
+        "payloadType": "num",
+        "x": 130,
+        "y": 120,
+        "wires": [
+            [
+                "e95e34aeb2d2f3d3"
+            ]
+        ]
+    },
+    {
+        "id": "80e047f3303aaec6",
+        "type": "inject",
+        "z": "5902fa58e9ddd27d",
+        "name": "b Inject",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "bValue",
+        "payload": "1",
+        "payloadType": "num",
+        "x": 130,
+        "y": 180,
+        "wires": [
+            [
+                "1435c926e61c85b1"
+            ]
+        ]
+    },
+    {
+        "id": "e95e34aeb2d2f3d3",
+        "type": "ui_text_input",
+        "z": "5902fa58e9ddd27d",
+        "name": "",
+        "label": "m Input",
+        "tooltip": "Ingresar valor que tendra m en la ESP32",
+        "group": "6f8521a804395a73",
+        "order": 1,
+        "width": 4,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": 300,
+        "topic": "mValue",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 280,
+        "y": 120,
+        "wires": [
+            [
+                "485b7c555d308f4a",
+                "d6035a8044fbf2f4"
+            ]
+        ]
+    },
+    {
+        "id": "1435c926e61c85b1",
+        "type": "ui_text_input",
+        "z": "5902fa58e9ddd27d",
+        "name": "",
+        "label": "b Input",
+        "tooltip": "Ingresa el valor de b que se mandara a la esp32",
+        "group": "6f8521a804395a73",
+        "order": 3,
+        "width": 4,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": 300,
+        "topic": "bValue",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 270,
+        "y": 180,
+        "wires": [
+            [
+                "72911262e71541bc",
+                "26c90e999fb3da3b"
+            ]
+        ]
+    },
+    {
+        "id": "485b7c555d308f4a",
+        "type": "debug",
+        "z": "5902fa58e9ddd27d",
+        "name": "m Input debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "72911262e71541bc",
+        "type": "debug",
+        "z": "5902fa58e9ddd27d",
+        "name": "b Input debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "d6035a8044fbf2f4",
+        "type": "function",
+        "z": "5902fa58e9ddd27d",
+        "name": "m Flow set",
+        "func": "flow.set(\"mValue\", msg.payload);\nreturn {flow : true};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 120,
+        "wires": [
+            [
+                "022416add7cf8c9b"
+            ]
+        ]
+    },
+    {
+        "id": "26c90e999fb3da3b",
+        "type": "function",
+        "z": "5902fa58e9ddd27d",
+        "name": "b Flow set",
+        "func": "flow.set(\"bValue\", msg.payload)\nreturn {flow : true};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 180,
+        "wires": [
+            [
+                "927e39cfb057ae1b"
+            ]
+        ]
+    },
+    {
+        "id": "e301808b6bd0fdbd",
+        "type": "ui_button",
+        "z": "5902fa58e9ddd27d",
+        "name": "",
+        "group": "6f8521a804395a73",
+        "order": 2,
+        "width": 2,
+        "height": 2,
+        "passthru": true,
+        "label": "Send",
+        "tooltip": "Mandar datos m y b al serial",
+        "color": "white",
+        "bgcolor": "green",
+        "className": "",
+        "icon": "send",
+        "payload": "true",
+        "payloadType": "bool",
+        "topic": "ClickBoton",
+        "topicType": "str",
+        "x": 270,
+        "y": 420,
+        "wires": [
+            [
+                "4e65964ead7ac9c6"
+            ]
+        ]
+    },
+    {
+        "id": "4e65964ead7ac9c6",
+        "type": "function",
+        "z": "5902fa58e9ddd27d",
+        "name": "Flow get",
+        "func": "let mValue = flow.get(\"mValue\");\nlet bValue = flow.get(\"bValue\");\n\nreturn {m : mValue, b : bValue};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 420,
+        "wires": [
+            [
+                "18739c338819b3bd",
+                "5b6abc985b4b348e",
+                "8a95b1df56fe329c"
+            ]
+        ]
+    },
+    {
+        "id": "022416add7cf8c9b",
+        "type": "debug",
+        "z": "5902fa58e9ddd27d",
+        "name": "m Flow set",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "flow",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 630,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "927e39cfb057ae1b",
+        "type": "debug",
+        "z": "5902fa58e9ddd27d",
+        "name": "b Flow set",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "flow",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 630,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "18739c338819b3bd",
+        "type": "debug",
+        "z": "5902fa58e9ddd27d",
+        "name": "m Flow get",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "m",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 690,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "5b6abc985b4b348e",
+        "type": "debug",
+        "z": "5902fa58e9ddd27d",
+        "name": "b Flow get",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "b",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 690,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "8a95b1df56fe329c",
+        "type": "function",
+        "z": "5902fa58e9ddd27d",
+        "name": "Serial parser",
+        "func": "// Declarando datos de inicio y fin de cadena\nlet iniCad = 0x03;\nlet endCad = 0xFC;\n\n// Buffer de bytes que se escribira\nlet buffer = new ArrayBuffer(10);\nlet view = new DataView(buffer);\n\nview.setUint8(0, iniCad);\nview.setFloat32(1, msg.m, true);\nview.setFloat32(5, msg.b, true);\nview.setUint8(9, endCad);\n\nreturn [{payload : buffer}, {topic : \"m\" ,payload : msg.m}, {topic : \"b\", payload : msg.b}];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 420,
+        "wires": [
+            [
+                "938bf90ff82d414c"
+            ],
+            [
+                "78d2ce93e17a5a22",
+                "d578b32ed3f26ace"
+            ],
+            [
+                "78d2ce93e17a5a22",
+                "303b4ba998d6fe42"
+            ]
+        ]
+    },
+    {
+        "id": "1e847828c8c101b4",
+        "type": "complete",
+        "z": "5902fa58e9ddd27d",
+        "name": "",
+        "scope": [
+            "938bf90ff82d414c"
+        ],
+        "uncaught": false,
+        "x": 130,
+        "y": 620,
+        "wires": [
+            [
+                "f9fae0f7d2a4e520"
+            ]
+        ]
+    },
+    {
+        "id": "f9fae0f7d2a4e520",
+        "type": "ui_toast",
+        "z": "5902fa58e9ddd27d",
+        "position": "top right",
+        "displayTime": "4",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "Serial transfer completed",
+        "x": 370,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "938bf90ff82d414c",
+        "type": "serial out",
+        "z": "5902fa58e9ddd27d",
+        "name": "Serial Out",
+        "serial": "e50f35396b0f8a33",
+        "x": 1000,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "78d2ce93e17a5a22",
+        "type": "ui_chart",
+        "z": "5902fa58e9ddd27d",
+        "name": "",
+        "group": "6f8521a804395a73",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "label": "Actual m and b ",
+        "chartType": "bar",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1020,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b247a176d91ea2c1",
+        "type": "inject",
+        "z": "5902fa58e9ddd27d",
+        "name": "button Inject",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 420,
+        "wires": [
+            [
+                "e301808b6bd0fdbd"
+            ]
+        ]
+    },
+    {
+        "id": "303b4ba998d6fe42",
+        "type": "debug",
+        "z": "5902fa58e9ddd27d",
+        "name": "Final b",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 990,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "d578b32ed3f26ace",
+        "type": "debug",
+        "z": "5902fa58e9ddd27d",
+        "name": "Final m",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1000,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "6e80353f7719b473",
+        "type": "comment",
+        "z": "5902fa58e9ddd27d",
+        "name": "Entrada de valores",
+        "info": "Se toman los valores de los input de numeros se guardan como variables de flow",
+        "x": 150,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "254936e147eeac73",
+        "type": "comment",
+        "z": "5902fa58e9ddd27d",
+        "name": "Parser y Tx del Serial",
+        "info": "Con el click de un boton se obtienen\nlas variables seteadas en el flow \npreviamente y se mandan a una funcion que\nparsea estas a un ArrayBuffer y se \ndespliegan esos datos en una gráfica",
+        "x": 160,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "148567bfe52c213f",
+        "type": "comment",
+        "z": "5902fa58e9ddd27d",
+        "name": "Notificación cuando serial out sea completado",
+        "info": "",
+        "x": 230,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "6b5a393a5c57a84a",
+        "type": "serial in",
+        "z": "5902fa58e9ddd27d",
+        "name": "Serial In",
+        "serial": "e50f35396b0f8a33",
+        "x": 120,
+        "y": 840,
+        "wires": [
+            [
+                "a2415d20fa8de857",
+                "1571d44161972fb7"
+            ]
+        ]
+    },
+    {
+        "id": "a2415d20fa8de857",
+        "type": "function",
+        "z": "5902fa58e9ddd27d",
+        "name": "Parser serial In",
+        "func": "let inBuffer = new ArrayBuffer(4);\nlet inView = new DataView(inBuffer);\ninView.setFloat32(0, msg.payload , true);\n\nreturn {topic : \"SysOut\", payload : inView.getFloat32};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 840,
+        "wires": [
+            [
+                "5ed3369e9357a257",
+                "f5345e5d30504c46",
+                "a77a2ec6095f11e7"
+            ]
+        ]
+    },
+    {
+        "id": "1571d44161972fb7",
+        "type": "debug",
+        "z": "5902fa58e9ddd27d",
+        "name": "Serial In debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 340,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "5ed3369e9357a257",
+        "type": "debug",
+        "z": "5902fa58e9ddd27d",
+        "name": "Parser SI debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "a77a2ec6095f11e7",
+        "type": "ui_chart",
+        "z": "5902fa58e9ddd27d",
+        "name": "",
+        "group": "034df374659c288c",
+        "order": 2,
+        "width": 6,
+        "height": 3,
+        "label": "System output across Time",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 680,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f5345e5d30504c46",
+        "type": "ui_gauge",
+        "z": "5902fa58e9ddd27d",
+        "name": "",
+        "group": "034df374659c288c",
+        "order": 1,
+        "width": 6,
+        "height": 3,
+        "gtype": "compass",
+        "title": "System Output",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 10,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 640,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "444724a967a1a8d4",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

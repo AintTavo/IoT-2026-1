@@ -1,0 +1,576 @@
+[
+    {
+        "id": "bb8e9fba3b725a6d",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d79e25f79b48eb64",
+        "type": "ui_text_input",
+        "z": "bb8e9fba3b725a6d",
+        "name": "",
+        "label": "m",
+        "tooltip": "",
+        "group": "b660ccdeefe58503",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "passthru": true,
+        "mode": "number",
+        "delay": "2000",
+        "topic": "mValue",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 250,
+        "y": 380,
+        "wires": [
+            [
+                "4e0ab0f4ffec4eb6",
+                "b6377c60e4717699"
+            ]
+        ]
+    },
+    {
+        "id": "9abf10a8e147ccc4",
+        "type": "ui_text_input",
+        "z": "bb8e9fba3b725a6d",
+        "name": "",
+        "label": "b",
+        "tooltip": "",
+        "group": "b660ccdeefe58503",
+        "order": 4,
+        "width": "4",
+        "height": "1",
+        "passthru": true,
+        "mode": "number",
+        "delay": "2000",
+        "topic": "bValue",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 250,
+        "y": 420,
+        "wires": [
+            [
+                "5fc30f3512953b99",
+                "42ee7b86996c0d48"
+            ]
+        ]
+    },
+    {
+        "id": "a47b8b4cd0e3825d",
+        "type": "join",
+        "z": "bb8e9fba3b725a6d",
+        "name": "m and b",
+        "mode": "custom",
+        "build": "merged",
+        "property": "",
+        "propertyType": "full",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "100000",
+        "count": "2",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 640,
+        "y": 400,
+        "wires": [
+            [
+                "7dcbcaf0c57adef6",
+                "5f321f0aade682da"
+            ]
+        ]
+    },
+    {
+        "id": "a9b66edf56df4027",
+        "type": "inject",
+        "z": "bb8e9fba3b725a6d",
+        "name": "b Valor",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "10.5",
+        "payloadType": "num",
+        "x": 110,
+        "y": 420,
+        "wires": [
+            [
+                "9abf10a8e147ccc4"
+            ]
+        ]
+    },
+    {
+        "id": "8751aff80c89a01e",
+        "type": "inject",
+        "z": "bb8e9fba3b725a6d",
+        "name": "m Valor",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "14.5",
+        "payloadType": "num",
+        "x": 110,
+        "y": 380,
+        "wires": [
+            [
+                "d79e25f79b48eb64"
+            ]
+        ]
+    },
+    {
+        "id": "4e0ab0f4ffec4eb6",
+        "type": "debug",
+        "z": "bb8e9fba3b725a6d",
+        "name": "Valor m",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 440,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "5fc30f3512953b99",
+        "type": "debug",
+        "z": "bb8e9fba3b725a6d",
+        "name": "Valor b",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 430,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "b6377c60e4717699",
+        "type": "change",
+        "z": "bb8e9fba3b725a6d",
+        "name": "Change m",
+        "rules": [
+            {
+                "t": "set",
+                "p": "m",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "payload",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "topic",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "socketid",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 430,
+        "y": 380,
+        "wires": [
+            [
+                "a47b8b4cd0e3825d",
+                "88848d07b47cc65e"
+            ]
+        ]
+    },
+    {
+        "id": "42ee7b86996c0d48",
+        "type": "change",
+        "z": "bb8e9fba3b725a6d",
+        "name": "Change b",
+        "rules": [
+            {
+                "t": "set",
+                "p": "b",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "payload",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "topic",
+                "pt": "msg"
+            },
+            {
+                "t": "delete",
+                "p": "socketid",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 420,
+        "y": 420,
+        "wires": [
+            [
+                "a47b8b4cd0e3825d",
+                "99bd436400ce8bfd"
+            ]
+        ]
+    },
+    {
+        "id": "7dcbcaf0c57adef6",
+        "type": "debug",
+        "z": "bb8e9fba3b725a6d",
+        "name": "Join output",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 850,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "99bd436400ce8bfd",
+        "type": "debug",
+        "z": "bb8e9fba3b725a6d",
+        "name": "Partes b",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "b",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 620,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "88848d07b47cc65e",
+        "type": "debug",
+        "z": "bb8e9fba3b725a6d",
+        "name": "Partes m",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "m",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "b9713f7ebd8bdc58",
+        "type": "ui_button",
+        "z": "bb8e9fba3b725a6d",
+        "name": "",
+        "group": "b660ccdeefe58503",
+        "order": 5,
+        "width": "2",
+        "height": "2",
+        "passthru": false,
+        "label": "Send",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "green",
+        "className": "",
+        "icon": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "topic": "\"To send\"",
+        "topicType": "str",
+        "x": 1010,
+        "y": 400,
+        "wires": [
+            [
+                "2606cc7d053e9d6d"
+            ]
+        ]
+    },
+    {
+        "id": "5f321f0aade682da",
+        "type": "function",
+        "z": "bb8e9fba3b725a6d",
+        "name": "flow set",
+        "func": "flow.set(\"m&b\", msg);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 400,
+        "wires": [
+            [
+                "b9713f7ebd8bdc58"
+            ]
+        ]
+    },
+    {
+        "id": "2606cc7d053e9d6d",
+        "type": "function",
+        "z": "bb8e9fba3b725a6d",
+        "name": "flow get",
+        "func": "msg = flow.get(\"m&b\");\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1200,
+        "y": 400,
+        "wires": [
+            [
+                "7e51b9e5d8c54ea3",
+                "2521a1833837dedc"
+            ]
+        ]
+    },
+    {
+        "id": "7e51b9e5d8c54ea3",
+        "type": "function",
+        "z": "bb8e9fba3b725a6d",
+        "name": "Conversion",
+        "func": "let iniCad = 0x03;\nlet endCad = 0xFC;\n\nlet buffer = new ArrayBuffer(10);\nlet view = new DataView(buffer);\n\nview.setUint8(0, iniCad);\nview.setFloat32(1, msg.m, true);\nview.setFloat32(5, msg.b, true);\nview.setUint8(9, endCad);\n\nreturn [{payload : buffer}, {payload : msg.m}, {payload : msg.b} ];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1410,
+        "y": 400,
+        "wires": [
+            [
+                "f7b5f86748699a23",
+                "b7462ae4d9ce88bf"
+            ],
+            [
+                "e3a46f32cebe304c"
+            ],
+            [
+                "97e6ceae405e1ee5"
+            ]
+        ]
+    },
+    {
+        "id": "e3a46f32cebe304c",
+        "type": "ui_text",
+        "z": "bb8e9fba3b725a6d",
+        "group": "b660ccdeefe58503",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Sended m",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1790,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "97e6ceae405e1ee5",
+        "type": "ui_text",
+        "z": "bb8e9fba3b725a6d",
+        "group": "b660ccdeefe58503",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Sended b",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1780,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "2521a1833837dedc",
+        "type": "debug",
+        "z": "bb8e9fba3b725a6d",
+        "name": "Flow get debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1420,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "72b797c6f81fc6b0",
+        "type": "ui_text",
+        "z": "bb8e9fba3b725a6d",
+        "group": "b660ccdeefe58503",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "You muss change at the same time the two parameters",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 580,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "f7b5f86748699a23",
+        "type": "serial out",
+        "z": "bb8e9fba3b725a6d",
+        "name": "Serial Out",
+        "serial": "e45a27ba70615875",
+        "x": 1780,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "b7462ae4d9ce88bf",
+        "type": "debug",
+        "z": "bb8e9fba3b725a6d",
+        "name": "Serial out",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1780,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "272a5a65d88bef47",
+        "type": "ui_spacer",
+        "z": "bb8e9fba3b725a6d",
+        "name": "spacer",
+        "group": "b660ccdeefe58503",
+        "order": 2,
+        "width": 6,
+        "height": 1
+    },
+    {
+        "id": "b660ccdeefe58503",
+        "type": "ui_group",
+        "name": "Output Serial",
+        "tab": "b53d267e684d7b49",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e45a27ba70615875",
+        "type": "serial-port",
+        "name": "Serial",
+        "serialport": "COM8",
+        "serialbaud": "115200",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "0x03",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "0xFC",
+        "bin": "bin",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "b53d267e684d7b49",
+        "type": "ui_tab",
+        "name": "dashboard 1",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "6f98b92ab9485392",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-node-serialport": "2.0.3"
+        }
+    }
+]

@@ -1,0 +1,5 @@
+.clangd
+.devcontainer
+.DS_Store
+.vscode
+build
